@@ -59,7 +59,7 @@ async function play(index, attempts = 0) {
     switching = true;
     if (attempts + 1 < entries.length) return play((index + 1) % entries.length, attempts + 1);
     stop();
-    notice('This feed is unavailable. Check your connection and try again.', true);
+    notice('This feed is unavailable. Try again or check whether it airs in your region.', true);
   };
   try {
     if (!trusted(entry)) throw Error('Invalid source');
@@ -75,7 +75,7 @@ async function play(index, attempts = 0) {
       return;
     }
     notice(attempts ? 'Switching to an alternate feed…' : 'Opening ' + row.name + '…', false, true);
-    stall = setTimeout(fail, 26000);
+    stall = setTimeout(fail, 42000);
     const [shaka] = await Promise.all([library(), cleanup]);
     if (run !== version) return;
     shaka.polyfill.installAll();
@@ -103,7 +103,7 @@ async function play(index, attempts = 0) {
       seekBarColors:{base:'rgba(255,255,255,.33)',buffered:'rgba(255,255,255,.65)',played:'#5ff3ce'}
     });
     player.configure({
-      abr:{enabled:true},
+      abr:{enabled:true,defaultBandwidthEstimate:1000000,useNetworkInformation:false},
       streaming:{bufferingGoal:12,rebufferingGoal:2,bufferBehind:20,stallEnabled:true,
         retryParameters:{maxAttempts:3,baseDelay:700,timeout:10000}},
       manifest:{retryParameters:{maxAttempts:3,baseDelay:500,timeout:10000}}
@@ -124,7 +124,7 @@ async function play(index, attempts = 0) {
     video.addEventListener('waiting', () => {
       if (version !== run) return;
       clearTimeout(stall);
-      stall = setTimeout(fail, 20000);
+      stall = setTimeout(fail, 30000);
     });
     video.addEventListener('playing', () => { if (run === version) clearTimeout(stall); });
     await video.play().catch(() => {});

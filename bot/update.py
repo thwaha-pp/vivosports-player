@@ -209,7 +209,9 @@ def publish(root, env, now):
     data = get_input(root, env)
     if env.get("VIVO_OFFICIAL") == "1" and not env.get("VIVO_CATALOG_URL"):
         from sports import enrich
+        from linear import refresh
         build(data, now)
+        refresh(data)
         enrich(data)
     output = build(data, now)
     payload = (json.dumps(output, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
@@ -224,7 +226,7 @@ def make_playlist(output):
     lines = ["#EXTM3U"]
     seen = set()
     for row in output["channels"]:
-        if row["status"] != "live":
+        if row["status"] != "live" or row["group"] == "Player tests":
             continue
         group = row["group"].replace('"', "'")
         for src in row["sources"]:

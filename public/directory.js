@@ -15,9 +15,11 @@ function toast(text) {
   node('toast').hidden = false;
   toastTimer = setTimeout(() => node('toast').hidden = true, 2500);
 }
+const extra = r => r.group === 'Player tests' || (r.sources.length > 0 && r.sources.every(s => s.type === 'youtube'));
 function render() {
   const search = node('search').value.toLowerCase().trim();
-  const filtered = rows.filter(r => [r.name,r.group,r.id].join(' ').toLowerCase().includes(search));
+  const filtered = rows.filter(r => (node('extras').checked || !extra(r)) &&
+    [r.name,r.group,r.id].join(' ').toLowerCase().includes(search));
   const target = node('choices');
   target.replaceChildren();
   const groups = [...new Set(filtered.map(r => r.group))];
@@ -68,8 +70,10 @@ function choose(row) {
 async function start() {
   try {
     rows = await directory();
-    const first = rows.find(r => r.id === selected) || rows.find(r => state(r) === 'available') || rows[0];
+    const first = rows.find(r => r.id === selected) || rows.find(r => !extra(r) && state(r) === 'available') ||
+      rows.find(r => state(r) === 'available') || rows[0];
     if (!first) throw Error();
+    if (extra(first)) node('extras').checked = true;
     render();
     choose(first);
   } catch { node('hint').textContent = 'Directory unavailable. Press Refresh to retry.'; }
@@ -86,5 +90,10 @@ for (const button of document.querySelectorAll('[data-copy]')) button.onclick = 
   }
 };
 node('search').oninput = render;
+node('extras').onchange = () => {
+  const first = rows.find(r => !extra(r) && state(r) === 'available') || rows.find(r => !extra(r));
+  if (!node('extras').checked && first && rows.some(r => r.id === selected && extra(r))) choose(first);
+  render();
+};
 node('reload').onclick = start;
 if (!requested) start();

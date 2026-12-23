@@ -35,6 +35,8 @@ input::placeholder{color:var(--muted)}
 .buttons{justify-content:flex-start;gap:18px;flex-wrap:wrap;margin-top:18px}
 .buttons button{margin-left:auto}
 #search{padding:12px 15px}
+.extras{display:flex;align-items:center;gap:8px;margin-top:22px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;cursor:pointer}
+.extras input{width:16px;height:16px;accent-color:var(--key);margin:0}
 .channel{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;text-align:left;gap:6px;padding:13px 10px;background:transparent;border:1px solid transparent;border-bottom-color:#172638;border-radius:0}
 .channel:hover{background:#122034}
 .channel[aria-pressed=true]{border-radius:9px;background:#103330;border-color:#368278}

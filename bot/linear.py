@@ -12,6 +12,11 @@ CHANNELS = {
     "301": ("FIFAPlus.uk@English", re.compile(
         r"https://95cedebd\.wurl\.com/master/[a-f0-9]{40}/"
         r"Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist\.m3u8")),
+    "302": ("beINSPORTSXTRAenEspanol.us@SD", re.compile(
+        r"https://dc1644a9jazgj\.cloudfront\.net/beIN_Sports_Xtra_Espanol(?:_[0-9]+)?\.m3u8")),
+    "303": ("FIFAPlusWomen.uk@English", re.compile(
+        r"https://cffda8ff\.wurl\.com/master/[a-f0-9]{40}/"
+        r"U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist\.m3u8")),
     "401": ("CricketGold.au@SD", re.compile(
         r"https://streams2\.sofast\.tv/ptnr-yupptv/title-cricketgold/v[0-9]+/master/"
         r"[a-f0-9]{40}/[a-f0-9-]{36}/manifest\.m3u8")),

@@ -21,6 +21,10 @@ The player reads the number after `?id=`. Your existing Blogger wrapper reads th
 
 Availability varies by publisher, territory and time. The publishers can end live broadcasts or change embed settings. Their official players stay intact. The sports samples do not include a paid-channel package. A new upload may be a highlight, interview or short. Only the live simulator is a synthetic real-time test feed.
 
+## Direct IPTV playlist
+
+[Download vivosports.m3u](https://thwaha-pp.github.io/vivosports-player/vivosports.m3u) or open its URL in an IPTV application with DASH and HLS support. The playlist contains only direct, public media entries available in the current schedule. Duplicate URLs appear once. Official YouTube videos stay in their own player. The bundled settings provide three test sources and no paid or broadcast TV channels. Add authorized public manifests to the catalog to include them in the next playlist. Always use the player page URL, not the M3U URL, in the Blogger wrapper.
+
 ## Change a feed and keep the same link
 
 Open [channels.json](https://github.com/thwaha-pp/vivosports-player/edit/main/channels.json) in GitHub. Keep the same ID and edit its name and public sources. To add a channel, copy a whole channel entry, separate entries with a comma and give it an unused numeric ID in quotes. Commit to main. The Actions page shows whether the new version was accepted. Keep all provider secrets and private URLs out of this public repository.

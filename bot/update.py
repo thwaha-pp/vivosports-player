@@ -214,6 +214,30 @@ def publish(root, env, now):
     output = build(data, now)
     payload = (json.dumps(output, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     dest = root / "public" / "data" / "channels.json"
+    changed = write_if_needed(dest, payload)
+    playlist = root / "public" / "vivosports.m3u"
+    return write_if_needed(playlist, make_playlist(output)) or changed
+
+
+def make_playlist(output):
+    """Export only eligible direct media. Keep embeds in their official player."""
+    lines = ["#EXTM3U"]
+    seen = set()
+    for row in output["channels"]:
+        if row["status"] != "live":
+            continue
+        group = row["group"].replace('"', "'")
+        for src in row["sources"]:
+            if src["type"] not in ("dash", "hls") or src["url"] in seen:
+                continue
+            seen.add(src["url"])
+            title = row["name"] + " · " + src["label"]
+            lines.append(f'#EXTINF:-1 group-title="{group}",{title}')
+            lines.append(src["url"])
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def write_if_needed(dest, payload):
     if dest.is_file() and dest.read_bytes() == payload:
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)

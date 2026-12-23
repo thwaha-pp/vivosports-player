@@ -5,15 +5,11 @@
       "name": "talkSPORT 24/7",
       "group": "Sports channels",
       "sources": [
-        {"label": "talkSPORT", "type": "youtube", "url": "https://www.youtube-nocookie.com/embed/uLWEssCrXYc"}
-      ]
-    },
-    {
-      "id": "11",
-      "name": "DFB Play TV",
-      "group": "Sports channels",
-      "sources": [
-        {"label": "German Football", "type": "youtube", "url": "https://www.youtube-nocookie.com/embed/h0rCsHR8mWc"}
+        {
+          "label": "talkSPORT",
+          "type": "youtube",
+          "url": "https://www.youtube-nocookie.com/embed/uLWEssCrXYc"
+        }
       ]
     },
     {
@@ -59,20 +55,20 @@
     },
     {
       "id": "101",
-      "name": "Brazil v Germany · 2014",
-      "group": "Match replays",
+      "name": "49er World Championships · 2017",
+      "group": "Event replays",
       "sources": [
         {
-          "label": "FIFA",
+          "label": "49er Sailing",
           "type": "youtube",
-          "url": "https://www.youtube-nocookie.com/embed/L6sbfskaTDQ"
+          "url": "https://www.youtube-nocookie.com/embed/rCyasoRGiX0"
         }
       ]
     },
     {
       "id": "102",
       "name": "Switzerland v Spain · 2025",
-      "group": "Match replays",
+      "group": "Event replays",
       "sources": [
         {
           "label": "FIBA 3x3",

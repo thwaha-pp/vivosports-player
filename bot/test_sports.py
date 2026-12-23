@@ -15,18 +15,18 @@ class OfficialTests(unittest.TestCase):
     def meta(self, path):
         if path.startswith("feeds/"):
             return self.sample
-        return json.dumps({"type":"video","author_name":"FIFA","html":"/embed/abc12345678"}).encode()
+        return json.dumps({"type":"video","author_name":"talkSPORT","html":"/embed/abc12345678"}).encode()
 
     def test_match(self):
-        self.assertEqual(latest(self.publisher,"FIFA",self.meta),
+        self.assertEqual(latest(self.publisher,"talkSPORT",self.meta),
                          "https://www.youtube-nocookie.com/embed/abc12345678")
 
     def test_feed_level_short_id(self):
         self.sample = self.sample.replace(b">UC", b">", 1)
-        self.assertIsNotNone(latest(self.publisher,"FIFA",self.meta))
+        self.assertIsNotNone(latest(self.publisher,"talkSPORT",self.meta))
 
     def test_wrong_publisher_or_author(self):
-        self.assertIsNone(latest("wrong","FIFA",self.meta))
+        self.assertIsNone(latest("wrong","talkSPORT",self.meta))
         self.assertIsNone(latest(self.publisher,"Other",self.meta))
 
     def test_core_channels_stay_and_manual_override_wins(self):

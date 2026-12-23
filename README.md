@@ -13,9 +13,8 @@ The player reads the number after `?id=`. Your existing Blogger wrapper reads th
 | ID | Selection | Player |
 |---|---|---|
 | [10](https://thwaha-pp.github.io/vivosports-player/player.html?id=10) | talkSPORT sports discussion | Official YouTube embed |
-| [11](https://thwaha-pp.github.io/vivosports-player/player.html?id=11) | German Football · DFB Play TV | Official YouTube embed |
-| 101 and 102 | FIFA and FIBA 3x3 archived games | Official YouTube embeds |
-| 201 and 202 | Latest eligible FIFA and FIBA 3x3 uploads when available | Official YouTube embeds |
+| 101 and 102 | 49er Sailing and FIBA 3x3 archived events | Official YouTube embeds |
+| 201 and 202 | Latest eligible talkSPORT and FIBA 3x3 uploads when available | Official YouTube embeds |
 | 123 | Angel One test clip with DASH and HLS choices | Shaka |
 | 145 | Angel One HLS test clip | Shaka |
 | 146 | DASH-IF live simulator | Shaka |
@@ -32,7 +31,7 @@ The [publisher guide](bot/README.md) shows the fields and UTC start and end time
 
 GitHub Actions runs on main-branch updates, manual runs and a twice-hourly schedule at minutes 13 and 43 UTC. Scheduled runs may start late. The workflow tests code, validates the catalog, builds a static snapshot and deploys only the `public` folder. It skips unchanged scheduled deployments. A failed validation leaves the last successful deployment in place. Generated data lives on [Pages](https://thwaha-pp.github.io/vivosports-player/data/channels.json). No bot commit or personal GitHub token is required.
 
-The optional sports updater reads the official [FIFA](https://www.youtube.com/channel/UCpcTrCXblq78GZrTUTLWeBw) and [FIBA 3x3](https://www.youtube.com/channel/UC7LpyJP5fupiJu2CdzRQheg) public feeds. It checks issuer IDs and YouTube embed metadata for recent uploads. A missing publisher response can temporarily omit the corresponding optional slot. A manual entry for 201 or 202 wins. The bot does not discover replacement paid channels, bypass restrictions or renew protected sessions. For continuous channels 10 and 11, check the official watch pages if either broadcaster changes its video ID.
+The optional sports updater reads the official [talkSPORT](https://www.youtube.com/channel/UCWw6scNyopJ0yjMu1SyOEyw) and [FIBA 3x3](https://www.youtube.com/channel/UC7LpyJP5fupiJu2CdzRQheg) public feeds. It checks issuer IDs and YouTube embed metadata for recent uploads. A missing publisher response can temporarily omit the corresponding optional slot. A manual entry for 201 or 202 wins. The bot does not discover replacement paid channels, bypass restrictions or renew protected sessions. If the 24/7 broadcaster changes its video ID, update entry 10 in channels.json after checking the new official embed. The [49er archive](https://49er.org/biting-the-bullets/) and [FIBA 3x3 replay](https://www.youtube.com/watch?v=eVYrNZr0C10) use their original publishers’ video players.
 
 For an authorized upstream catalog with the [same schema](bot/README.md), set the Actions variable `VIVO_CATALOG_HOST` and the Actions secret `VIVO_CATALOG_URL`. That catalog replaces the bundled list and optional YouTube additions. Only send public media addresses for distribution. Use a separate authenticated provider backend for protected playback.
 

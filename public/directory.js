@@ -32,7 +32,10 @@ function render() {
         ? row.sources.map(s => s.type === 'youtube' ? 'YouTube' : s.type.toUpperCase()).join(' / ')
         : state(row);
       b.append(display('span',row.id,'id'),display('b',row.name),display('span',badge,'type'));
-      b.onclick = () => choose(row);
+      b.onclick = () => {
+        choose(row);
+        document.querySelector('.preview').scrollIntoView({block:'nearest'});
+      };
       target.append(b);
     }
   }

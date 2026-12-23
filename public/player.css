@@ -3,7 +3,7 @@ html,body,#stage,#media,#container,video,iframe{height:100%;width:100%;margin:0;
 body{overflow:hidden;background:#030509;color:#f4f8ff;font:14px/1.4 system-ui,sans-serif}
 #media,#stage,#container{position:relative}
 video{object-fit:contain;background:black}
-#overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#10253c,#070c15 68%);display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;text-align:center;padding:12px}
+#overlay{position:absolute;z-index:10;inset:0;background:radial-gradient(ellipse at 50% 100%,#10253c,#070c15 68%);display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;text-align:center;padding:12px}
 .badge,#brand{font:italic 1000 clamp(19px,5vw,30px)/1 Arial,sans-serif;letter-spacing:-1.1px}
 .badge span,#brand span{color:#5ff3ce}
 #message{margin:0;font-size:clamp(12px,2.8vw,16px);color:#c8d5e3;max-width:42ch}

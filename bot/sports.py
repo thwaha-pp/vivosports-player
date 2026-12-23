@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 
 # Fixed publisher IDs restrict each slot to one publisher.
 OFFICIAL = [
-    ("201", "FIFA", "UCpcTrCXblq78GZrTUTLWeBw", "FIFA"),
+    ("201", "talkSPORT", "UCWw6scNyopJ0yjMu1SyOEyw", "talkSPORT"),
     ("202", "FIBA 3x3", "UC7LpyJP5fupiJu2CdzRQheg", "FIBA3x3 - The 3x3 Basketball Channel"),
 ]
 ATOM = "{http://www.w3.org/2005/Atom}"

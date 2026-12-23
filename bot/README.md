@@ -10,7 +10,7 @@ python bot/update.py
 By default the publisher reads `channels.json`, validates the whole file and updates
 `public/data/channels.json` atomically. It skips identical output. A failed check or
 download exits with code 1 and leaves the previous file in place. Local builds and
-tests run offline. The publisher never opens a channel or searches for streams.
+tests run offline. The publisher never opens a media stream. With `VIVO_OFFICIAL=1` the optional official-source module checks the public talkSPORT and FIBA 3x3 video feeds and requests YouTube embed metadata. That option is on in the Pages workflow unless a provider catalog is configured.
 
 ## Input
 

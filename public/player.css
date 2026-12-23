@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+html,body,#stage,#media,#container,video,iframe{height:100%;width:100%;margin:0;border:0;display:block}
+body{overflow:hidden;background:#030509;color:#f4f8ff;font:14px/1.4 system-ui,sans-serif}
+#media,#stage,#container{position:relative}
+video{object-fit:contain;background:black}
+#overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#10253c,#070c15 68%);display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;text-align:center;padding:12px}
+.badge,#brand{font:italic 1000 clamp(19px,5vw,30px)/1 Arial,sans-serif;letter-spacing:-1.1px}
+.badge span,#brand span{color:#5ff3ce}
+#message{margin:0;font-size:clamp(12px,2.8vw,16px);color:#c8d5e3;max-width:42ch}
+#brand{position:absolute;right:4%;bottom:23%;opacity:.58;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000;font-size:clamp(12px,2.6vw,21px)}
+#loader{width:26px;height:26px;border-radius:50%;border:2px solid #364251;border-right-color:#5ff3ce;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#top{display:flex;align-items:center;position:absolute;inset:0 0 auto;gap:10px;background:linear-gradient(#000b,transparent);padding:14px 4% 28px;transition:opacity .2s;z-index:6;pointer-events:none}
+#top.idle:not(:focus-within){opacity:0}
+#top.idle:not(:focus-within) select{pointer-events:none}
+#signal{font-weight:700;font-size:10px;letter-spacing:.06em;color:#08141f;background:#5ff3ce;padding:3px 6px;border-radius:4px}
+#channel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:clamp(11px,2.6vw,15px)}
+select,button{cursor:pointer;padding:8px 12px;color:white;font-weight:600;pointer-events:auto;border:1px solid #ffffff55;background:#18202f;border-radius:7px}
+select{margin-left:auto;max-width:34%;font-size:12px;padding:6px}
+button{background:#5ff3ce;color:#031c20}
+[hidden]{display:none!important}
+@media(max-height:230px){#overlay{gap:7px}#top{padding:8px 3% 18px}#loader{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){#loader{animation:none}}

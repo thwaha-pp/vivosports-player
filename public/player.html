@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>VivoSports Player</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/controls.css">
+<link rel="stylesheet" href="./player.css">
+<script type="module" src="./player.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="VivoSports video player">
+  <div id="media"></div>
+  <div id="brand" hidden aria-hidden="true">VIVO<span>SPORTS</span></div>
+  <div id="top" hidden><span id="signal"></span><span id="channel"></span><select id="sources" aria-label="Select feed"></select></div>
+  <div id="overlay">
+    <div class="badge">VIVO<span>SPORTS</span></div>
+    <div id="loader"></div>
+    <p role="status" id="message">Loading channel…</p>
+    <button id="retry" hidden>Try again</button>
+  </div>
+</main>
+</body></html>

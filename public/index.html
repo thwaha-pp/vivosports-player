@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VivoSports · Channel directory</title>
+<link rel="stylesheet" href="./directory.css">
+<script type="module" src="./directory.js"></script>
+</head>
+<body>
+<header><div class="logo"><i></i>VIVO<span>SPORTS</span></div><a href="https://github.com/thwaha-pp/vivosports-player#readme" target="_blank" rel="noopener">Setup guide ↗</a></header>
+<main>
+<div class="intro"><div><h1>Channel directory</h1><p>Pick a channel, then copy its link for Blogger.</p></div><button id="reload">↻ &nbsp; Refresh</button></div>
+<div class="grid">
+<section class="preview" aria-label="Channel preview and links">
+<div class="screen"><iframe title="Channel preview" id="preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="detail">
+<div class="line"><h2 id="name">Choose a channel</h2><span id="num"></span></div>
+<p id="hint" role="status">Reading the directory…</p>
+<div class="links" id="links" hidden>
+<label for="blog">Blogger page</label>
+<div class="box"><input id="blog" readonly><button data-copy="blog">Copy</button></div>
+<label for="player">Player URL</label>
+<div class="box"><input id="player" readonly><button data-copy="player">Copy</button></div>
+<div class="buttons"><a id="open" target="_blank" rel="noopener">Open Blogger ↗</a><a id="full" target="_blank" rel="noopener">Open player ↗</a><button data-copy="embed">Copy iframe</button></div>
+</div>
+</div>
+</section>
+<section class="catalog" aria-label="Channel list">
+<input id="search" type="search" aria-label="Search channels" placeholder="Find a channel or ID">
+<div id="choices"></div>
+</section>
+</div>
+</main>
+<footer>Official videos use YouTube’s own player and may vary by country. DASH and HLS samples are playback tests.</footer>
+<div id="toast" role="status" hidden></div>
+</body></html>

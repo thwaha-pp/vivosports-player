@@ -1,0 +1,1 @@
+{"name":"vivosports-player","private":true,"type":"module","scripts":{"test":"node --test tests/links.mjs"}}

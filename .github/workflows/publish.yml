@@ -1,0 +1,69 @@
+name: Publish VivoSports
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vivosports-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      publish: ${{ steps.compare.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Test the catalog and player helpers
+        run: |
+          python -B -m unittest discover -s bot
+          node --test tests/*.mjs
+          node --check public/player.js
+          node --check public/directory.js
+      - name: Build a validated public catalog
+        env:
+          VIVO_CATALOG_HOST: ${{ vars.VIVO_CATALOG_HOST }}
+          VIVO_CATALOG_URL: ${{ secrets.VIVO_CATALOG_URL }}
+          VIVO_OFFICIAL: '1'
+        run: python -B bot/update.py
+      - name: Skip unchanged scheduled deployments
+        id: compare
+        run: |
+          publish=yes
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            if curl --fail --silent --max-time 15 "https://thwaha-pp.github.io/vivosports-player/data/channels.json?t=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/last.json" && cmp -s "$RUNNER_TEMP/last.json" public/data/channels.json; then
+              publish=no
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - if: steps.compare.outputs.publish == 'yes'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    if: needs.build.outputs.publish == 'yes'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish the player and directory
+        id: pages
+        uses: actions/deploy-pages@v4

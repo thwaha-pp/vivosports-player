@@ -1,0 +1,85 @@
+{
+  "channels": [
+    {
+      "id": "10",
+      "name": "talkSPORT 24/7",
+      "group": "Sports channels",
+      "sources": [
+        {"label": "talkSPORT", "type": "youtube", "url": "https://www.youtube-nocookie.com/embed/uLWEssCrXYc"}
+      ]
+    },
+    {
+      "id": "11",
+      "name": "DFB Play TV",
+      "group": "Sports channels",
+      "sources": [
+        {"label": "German Football", "type": "youtube", "url": "https://www.youtube-nocookie.com/embed/h0rCsHR8mWc"}
+      ]
+    },
+    {
+      "id": "123",
+      "name": "Shaka · Angel One",
+      "group": "Player tests",
+      "sources": [
+        {
+          "label": "DASH",
+          "type": "dash",
+          "url": "https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd"
+        },
+        {
+          "label": "HLS",
+          "type": "hls",
+          "url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "145",
+      "name": "Angel One · HLS",
+      "group": "Player tests",
+      "sources": [
+        {
+          "label": "HLS",
+          "type": "hls",
+          "url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "146",
+      "name": "Live simulator · DASH-IF",
+      "group": "Player tests",
+      "sources": [
+        {
+          "label": "Live test",
+          "type": "dash",
+          "url": "https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd"
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Brazil v Germany · 2014",
+      "group": "Match replays",
+      "sources": [
+        {
+          "label": "FIFA",
+          "type": "youtube",
+          "url": "https://www.youtube-nocookie.com/embed/L6sbfskaTDQ"
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "Switzerland v Spain · 2025",
+      "group": "Match replays",
+      "sources": [
+        {
+          "label": "FIBA 3x3",
+          "type": "youtube",
+          "url": "https://www.youtube-nocookie.com/embed/eVYrNZr0C10"
+        }
+      ]
+    }
+  ]
+}
